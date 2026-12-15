@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeiMo Flow · 个人 AI 工作台 | 产品设计案例</title>
+<meta name="description" content="口述拆成多条记录，笔记变成双人播客。看一款 Windows 与 Android 个人 AI 工作台怎样处理授权、澄清与任务中断。">
+<meta property="og:title" content="FeiMo Flow · 让 AI 接手任务，让人保留决定权">
+<meta property="og:image" content="https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/cover.jpg">
+<meta property="og:description" content="一款个人 AI 工作台的产品决策、交互实录与可复现实验。">
+<link rel="icon" href="media/mark.png"><link rel="stylesheet" href="site.css">
+<script src="check.js" defer></script><script src="site.js" defer></script>
+</head>
+<body>
+<header class="wrap"><a href="./" class="brand"><img src="media/mark.png" alt="">FeiMo Flow</a>
+<nav><a href="#flow">产品取舍</a><a href="#try">互动体验</a><a href="#eval">评测</a><a class="pdf" href="FeiMo-Flow.pdf" target="_blank">作品单页 <span>↗</span></a></nav></header>
+<main>
+<section class="hero wrap">
+<div class="copy"><h1>让 AI 接手任务，<br><em>让人保留决定权。</em></h1>
+<p>FeiMo Flow 是一款个人 AI 工作台。说一段话，分别记下开销和待办。选一篇笔记，把它变成路上能听的双人播客。</p>
+<div class="actions"><button class="play" data-film="story"><b></b>观看演示 <small>01:32</small></button><button class="quick" data-film="short">30 秒速览 <span>↗</span></button></div></div>
+<div class="partner"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><picture><source media="(prefers-reduced-motion:reduce)" srcset="media/still.webp"><img src="media/listening.webp" fetchpriority="high" alt="戴着橙色耳机聆听的 FeiMo"></picture></div>
+</section>
+<section class="feature"><div class="wrap featurein">
+<div><div class="mini">产品实录 <i></i> Windows & Android</div><h2>“把那篇笔记，<br>做成双人播客。”</h2><button data-film="story" data-time="30.5" class="outline"><b></b>从选材开始看 <small>00:30</small></button></div>
+<div class="dial" aria-hidden="true"></div><div class="angle"><img src="media/play.webp" alt="FeiMo 开始播放咖啡馆播客，同时合成后续段落"></div>
+</div></section>
+<section class="wrap roles"><div><h3>我的角色</h3><p>个人项目 · 产品设计与开发</p></div><div><h3>我负责的部分</h3><p>需求定义、交互设计、模型与工具编排、双端实现和评测</p></div><div><h3>合作方式</h3><p>AI 辅助开发与测试</p></div></section>
+<section class="wrap decisions" id="flow"><div>
+<h2>哪一步需要人来决定？</h2>
+<p>资料收藏得越多，通勤前越难选好要听的那一篇。我把找资料、改写、配音和播放接在一起，把选材的最后一步留给用户。</p>
+<div class="steps">
+<button aria-pressed="true" data-shot="choose"><strong>01</strong><span><u>先问清“那篇”是哪篇</u><span>用候选目录缩小范围。遇到相近的笔记，只补问缺失的选择，沿用原来的风格和要求。</span></span></button>
+<button aria-pressed="false" data-shot="play"><strong>02</strong><span><u>先听第一段，再等下一段</u><span>写好脚本后逐段合成、缓存。播放进度与制作进度分开，暂停收听时仍能继续制作。</span></span></button>
+<button aria-pressed="false" data-shot="outside"><strong>03</strong><span><u>人可以离开对话页</u><span>切回资料库，唱片仍在。展开播放条就能暂停、调速。应用进程结束后，未完成的制作可手动续作。</span></span></button>
+<button aria-pressed="false" data-shot="transcript"><strong>04</strong><span><u>一键回到听漏的那句话</u><span>把原本用于合成的分段脚本变成逐句导航。点一句就跳转，省去在进度条上反复试探。</span></span></button>
+</div></div>
+<figure class="device"><img id="screen" src="media/choose.webp" alt="多篇资料候选，点击选择原文"><figcaption>01 / 04　选定原文</figcaption></figure>
+</section>
+<section class="light" id="try"><div class="wrap"><div class="cols">
+<div><div class="mini">试一试 <i></i> 数字校验</div>
+<h2>少了一个小数点，<br>该不该自动提交？</h2>
+<p>模型负责去掉口头重复、补标点。涉及金额、时间和份量时，程序再比对两段文字里的数字。你可以修改示例里的润色结果，试一次提交。</p>
+<p class="muted">直接运行应用的校验函数。输入只在本页处理，不访问麦克风，不调用模型，也不写入账本。</p></div>
+<div class="sandbox"><div class="raw"><img src="media/finance.webp" alt=""><div><label>语音转写</label><strong>今天午饭花了 28.5 元</strong></div></div>
+<label for="rewrite">模拟润色结果</label><input id="rewrite" type="text" maxlength="60" autocomplete="off" value="今天午饭花了 285 元。">
+<div class="testactions"><button id="verify" class="play">模拟上滑提交</button><button id="swap" class="txt">改回 28.5 元</button></div>
+<div id="output" role="status" aria-live="polite">试试保留数字，只改文字或标点。</div></div></div>
+<div class="limit"><b>这条规则的边界</b><span>如果语音识别一开始就听错了金额，数字比对也发现不了。所以保存前，还要能逐条检查、取消勾选。</span></div></div></section>
+<section class="loop wrap">
+<div><div class="mini">主动提醒 <i></i> 本地时间线</div>
+<h2>什么时候，值得打断一次？</h2>
+<p>假设现在是 20:40。用户刚刚说了三件事，只勾选了拿铁支出和 21:00 的待办。记账进入汇总，未采纳的跑步不计入运动。此时最值得占据首卡的，是 20 分钟后要整理的录音。</p>
+<p class="muted">临近程度和日程冲突在本机计算。用户可以推迟、略过，或主动邀请模型分析。系统通知需要单独开启。</p>
+</div>
+<div class="moment"><img src="media/review.webp" alt="取消运动项，只勾选一笔开销和一项待办" loading="lazy"><img src="media/remind.webp" loading="lazy" alt="回到助手，提示二十分钟后整理街访录音"></div>
+</section>
+<section class="wrap design">
+<h2>一句话之后，系统做了什么？</h2>
+<div class="spec"><div><h3>检索</h3><p>本机按词项和位置挑选片段。自动关联的资料只读，不默认授权修改。</p></div><div><h3>提议</h3><p>模型给出候选动作。程序校验动作类型和修改范围，拦下用片段覆盖全文的请求。</p></div><div><h3>确认</h3><p>语音可以一次说多件事。把动作拆成可勾选的记录，让人决定保留哪几项。</p></div><div><h3>撤销</h3><p>工作区修改前复核版本。撤销时再检查一次，避免覆盖刚做的新编辑。</p></div></div>
+<div class="folio"><img loading="lazy" src="media/desktop.webp" alt="Windows 客户端，笔记与播客助手并排"><div><div class="mini">同一份资料 <i></i> 两种注意力</div><h2>坐下读原文，<br>出门听对话。</h2><p>桌面让笔记和助手并排，回答可以对照原文。手机把进行中的任务放进一张卡，方便短时间查看和接着听。</p><p class="muted">常规笔记保存在本机。调用云端模型时，会将任务需要的资料发往所配置的服务。账号同步范围可选。</p></div></div>
+</section>
+<section class="eval" id="eval"><div class="wrap">
+<div class="mini">可复现实验 <i></i> 证据保留</div><h2>换个问法，还能找到吗？</h2>
+<p>把同一个编号 NT-17 依次放在 900 页模拟材料的 30 个不同位置。每次最多取 45,000 个字符，同时保留编号和对应页码才算命中。切换下面的条件，查看哪些位置被找到了。</p>
+<div class="variants" role="group" aria-label="实验条件">
+<button data-v="0" aria-pressed="false">直接截取开头</button><button data-v="1" aria-pressed="true">使用原文关键词</button><button data-v="2" aria-pressed="false">换种问法</button>
+</div>
+<div class="chart"><div class="metric"><strong id="hits">30</strong> / 30</div><div class="plot"><b id="query"></b><div id="blocks"></div><div class="scale"><span>第 15 页</span><span>第 885 页</span></div></div></div>
+<div class="result"><p>只看开头命中 1 次，词项检索命中 30 次。换成「人行天桥」等表述后，只剩 3 次。下一步我会保持问题含义一致，用人工标注的真实问法比较同义扩展与语义检索，同时记录误召回和耗时。</p><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase/tree/main/eval" target="_blank" rel="noopener">复现实验 ↗</a></div>
+<small>单一模板的合成压力测试，衡量片段是否保留。两种问法也改变了信息范围，结果不能代表真实问答准确率。</small>
+</div></section>
+<section class="wrap end"><h2>接下来，我会验证什么？</h2>
+<p>首段播放得快，也可能只是更快地交付了错误的内容。我会同时测量从提出需求到首段可听的时长，以及因选错来源而重做的比例。生活记录比较逐项确认和整批确认的用时，并统计保存后有多少条被撤销。</p>
+<div class="numbers"><div><b>154</b> 项<span>自动化测试通过</span></div><div><b>2</b> 端<span>Windows 与 Android</span></div><div><b>17</b> 种<span>伙伴动作与状态反馈</span></div></div>
+<small>以上是 0.7.1 版本的工程验证与实现范围。桌面录屏来自 Windows 客户端，手机录屏使用模拟 WebView。演示采用示例资料、测试时钟、模拟模型响应及千问合成语音，等待经过剪辑。</small>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><img src="media/mark.png" alt="">FeiMo Flow</a><a href="FeiMo-Flow.pdf">下载作品单页 ↗</a><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase">GitHub ↗</a></footer>
+<dialog id="viewer" aria-label="演示视频"><div class="titlebar"><span id="filmname">产品演示</span><button id="close" aria-label="关闭视频">×</button></div><video controls playsinline preload="none" id="player" controlslist="nodownload"></video><a href="media/story.mp4" id="direct" target="_blank" rel="noopener">直接打开视频 ↗</a></dialog>
+</body></html>
