@@ -72,6 +72,37 @@ function choose(k){
  }
  $('#blocks').setAttribute('aria-label',names[k]+'，30 个位置命中 '+hits.length+' 个')
 }
-all('[data-v]').forEach((btn,j)=>btn.onclick=()=>choose(j))
+all('[data-v]').forEach((btn,j)=>btn.onclick=()=>{stopRun();choose(j)})
 choose(1)
 
+
+const note=$('#notice'),defaults=note.textContent,submit=$('#runner button')
+let worker=null
+function stopRun(){
+ worker?.terminate();worker=null
+ submit.disabled=false;note.textContent=defaults
+}
+$('#runner').onsubmit=event=>{
+ event.preventDefault()
+ const q=$('#prompt').value.trim()
+ stopRun()
+ if(!q){note.textContent='输入一个要搜索的问题。';return}
+ if(location.protocol==='file:'){note.textContent='自定义实验需要在在线作品页运行。也可在本地执行 eval/scripts/eval-flow.mjs。';return}
+ submit.disabled=true
+ note.textContent='正在本机生成材料并检索…'
+ const failed=()=>{stopRun();note.textContent='当前浏览器无法运行实验。可用上方三个条件查看原始结果，或从 GitHub 下载脚本复现。'}
+ try{
+  const w=new Worker('./experiment.js',{type:'module'})
+  worker=w
+  w.onerror=failed
+  w.onmessage=({data})=>{
+    if(worker!==w)return
+    const [count,found]=data
+    if(count<30){note.textContent='正在本机检索第 '+count+' 个位置，共 30 个。';return}
+    stopRun()
+    names[3]='“'+q+'”';responses[3]=found;choose(3)
+    note.textContent='已完成。30 个位置中保留了 '+found.length+' 个。命中可能来自均匀采样，不意味着系统理解了问题。'
+  }
+  w.postMessage(q)
+ }catch{failed()}
+}

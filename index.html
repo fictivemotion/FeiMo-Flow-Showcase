@@ -65,6 +65,11 @@
 <div class="variants" role="group" aria-label="实验条件">
 <button data-v="0" aria-pressed="false">直接截取开头</button><button data-v="1" aria-pressed="true">使用原文关键词</button><button data-v="2" aria-pressed="false">换种问法</button>
 </div>
+<form id="runner">
+<div><label for="prompt">自己换个问法</label><span>本机运行，无需上传</span></div>
+<div class="ask"><input id="prompt" maxlength="52" required placeholder="例如，过河的桥有多陡？" autocomplete="off"><button type="submit">运行实验 <span>→</span></button></div>
+<div id="notice" role="status" aria-live="polite">目标段落写着“步行桥坡度与 NT-17 坐标的关系”。试试只保留意思，换掉关键词。</div>
+</form>
 <div class="chart"><div class="metric"><strong id="hits">30</strong> / 30</div><div class="plot"><b id="query"></b><div id="blocks"></div><div class="scale"><span>第 15 页</span><span>第 885 页</span></div></div></div>
 <div class="result"><p>只看开头命中 1 次，词项检索命中 30 次。换成「人行天桥」等表述后，只剩 3 次。下一步我会保持问题含义一致，用人工标注的真实问法比较同义扩展与语义检索，同时记录误召回和耗时。</p><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase/tree/main/eval" target="_blank" rel="noopener">复现实验 ↗</a></div>
 <small>单一模板的合成压力测试，衡量片段是否保留。两种问法也改变了信息范围，结果不能代表真实问答准确率。</small>
