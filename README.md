@@ -1,15 +1,53 @@
-# FeiMo Flow · 个人 AI 工作台
+# FeiMo Flow · 从生活记录流到个人 AI 管家
 
-[浏览案例](https://fictivemotion.github.io/FeiMo-Flow-Showcase/)　·　[30 秒竖版](https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/short.mp4)　·　[92 秒横版](https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/story.mp4)　·　[作品单页](FeiMo-Flow.pdf)
+[浏览作品页](https://fictivemotion.github.io/FeiMo-Flow-Showcase/)　·　[六页设计手记](FeiMo-Flow.pdf)　·　[一页概览](FeiMo-Flow-Brief.pdf)　·　[30 秒竖版](https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/short.mp4)　·　[92 秒横版](https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/story.mp4)
 
-一段口述可以提出三项记录，用户可以只留下两项。一篇笔记可以做成双人播客，首段就绪后即可播放。这个案例讲的是如何把人的决定放在代价最高的步骤前面。
+**个人项目 · 产品定义、信息架构、交互与视觉设计、AI 辅助开发及验证 · Windows / Android**
 
-![FeiMo Flow 演示封面](media/cover.jpg)
+FeiMo Flow 是一款由 AI 组织的 All in One 生活记录工具。我从“个人 AI 如何长期理解一个人的现实处境”出发，将生活记录、日程、研究、阅读和音频创作整合在同一款产品里，负责从概念探索、原型设计到 Windows 与 Android 客户端落地的完整过程。
 
-## 体验路径
+[![FeiMo Flow · 油画风景中的桌面登录页](media/day.jpg)](https://fictivemotion.github.io/FeiMo-Flow-Showcase/)
 
-- [试一次语音润色校验](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#try)，观察 28.5 变成 285 后会发生什么。
-- [跟着一篇笔记去听播客](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#flow)，从选择正确的来源到切换页面后的播放。
-- [复现检索实验](eval/)，比较相同字符限制下，位置变化和问法变化对证据保留的影响。可在作品页输入自定义问题，通过浏览器本机线程重新计算 30 个位置，或执行 `node eval/scripts/eval-flow.mjs`。
+## 让不同工具里的信息相互解释
 
-这是个人项目的公开展示仓库，包含作品页、剪辑、两个可独立验证的核心函数和合成材料实验。完整客户端、签名和账号数据不在此处。应用界面来自 Windows 客户端及手机布局录制。录制使用示例笔记、模拟模型响应及模拟手机原生桥，配音和播客样段使用千问合成。片中有剪辑，不能据此推断模型速度。页面不采集体验框内容。
+我选择用生活记录流连接三个维度。日常记录反映生活状态，日程和待办反映时间约束与承诺，文档、阅读和会议沉淀兴趣、判断与工作进展。它们组合起来，才有机会解释一个人为什么在某个阶段需要某种帮助。
+
+我们希望 AI 拥有丰富的上下文，可要求用户记录得越细，用户就越难坚持。于是我把分类和整理交给 FeiMo。人可以顺着自己的思路说一段话，它负责识别里面的运动、饮食、账单、日程和记忆。每个模块都能继续使用自己的那部分信息，时间线上仍然保留着用户完整的表达。
+
+用户既可以通过对话发起任务，也可以用日历、列表、编辑器这些更适合精确操作的界面完成它。研究资料进入播客，意味着用户可以根据自己的时间和场景，改变知识的使用方式。会议里的决策进入任务系统，意味着后续安排还能保留决策的依据。
+
+## 让 AI 拥有发起交互的能力
+
+主动服务的难点是判断优先级。我把它拆成相关性、时机和可行动性。相关性决定参考什么，时机决定要不要现在出现，可行动性决定用户看完后能做什么。首页保留少量可切换卡片，让用户能扫一眼、继续处理，也能暂时放下。
+
+**下一步，探索个人 AI 的自主进化。** 目前产品已有个人资料参考、记忆修订、基于时间和状态的主动卡片，以及推迟和略过等反馈。下一阶段，我会把这些反馈进一步用于个性化。一次行为只能说明当下发生了什么，跨时间、跨场景重复出现的规律才值得逐步采纳。个人偏好也要能被查看、修改和遗忘。
+
+## 让人愿意开口，也让等待有回应
+
+我把 FeiMo 设计成一个可以取名、换装的三维伙伴，让表达更像是在和一个熟悉的对象交谈。我让形象承担情绪和状态反馈，用聆听、思考、查找、转写等动作表达当前状态。同时让进度卡展示工具调用的关键阶段、已完成的工作和可用结果。耗时任务允许用户暂时离开页面。
+
+<p align="center">
+  <img src="media/still.webp" width="17%" alt="聆听">
+  <img src="media/sending.webp" width="17%" alt="转写">
+  <img src="media/thinking.webp" width="17%" alt="思考">
+  <img src="media/research.webp" width="17%" alt="查找">
+  <img src="media/done.webp" width="17%" alt="完成">
+</p>
+
+## 让风景和内容各有空间
+
+我想让 FeiMo Flow 同时容纳两种状态。它能让人放松地表达私人感受，也能陪伴人长时间阅读和工作。油画是环境的主体。真实可辨的风景和有方向的笔触建立空间感，光线、天气和冷暖变化带来时间感。半调网点和像素从画面局部取色，随触碰和风产生变化。
+
+我把界面分成三个层次。环境层承载风景和情绪。内容层用干净、稳定的表面托住正文和数据。操作层用轻薄的玻璃胶囊、输入框与浮动控件表达可交互性。页首保留笔触与半调，向正文延伸时让不同强度的背景模糊与白色遮罩逐渐叠加。背景的细节慢慢退开，文字、图标和主要操作始终保持清晰。
+
+[![FeiMo Flow 桌面端的导航、编辑器与助手](media/editor.jpg)](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#visual)
+
+## 把设计判断放进可运行的产品
+
+我用 AI 推演不同的交互方案，把关键分歧做成可以运行的原型，再把预期行为整理成可重复的测试条件。我负责决定产品要改善哪种体验、怎么取舍以及什么表现算合格。
+
+- [从资料库到双人播客](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#flow)　查看选材、改编、配音与跨页播放的完整过程。
+- [语音记录与原始表达](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#try)　动手体验语音润色中的关键信息校验。
+- [上下文检索与证据保留](https://fictivemotion.github.io/FeiMo-Flow-Showcase/#eval)　比较不同问法与证据位置对检索的影响。[实验代码与复现说明](eval/)
+
+本仓库公开作品页、演示、独立实验与合成材料。完整客户端、签名和账号数据保留在私有仓库。桌面录屏来自 Windows 客户端，手机录屏使用模拟 WebView。演示采用示例资料、测试时钟、模拟模型响应及千问合成语音，等待过程经过剪辑。页面不采集体验框内容。

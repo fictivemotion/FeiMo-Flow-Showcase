@@ -31,7 +31,7 @@ function shot(k){
  const btn=steps[k], label=btn.querySelector('u').textContent
  $('#screen').src='media/'+btn.dataset.shot+'.webp'
  $('#screen').alt=label
- $('figcaption').textContent=narrow.matches?btn.querySelector('span span').textContent:'0'+(k+1)+' / 04　'+['选择原文','首段就绪','跨页播放','逐句定位'][k]
+ $('.device figcaption').textContent=narrow.matches?btn.querySelector('span span').textContent:'0'+(k+1)+' / 04　'+['选择原文','首段就绪','跨页播放','逐句定位'][k]
 }
 steps.forEach((btn,k)=>btn.onclick=()=>shot(k))
 narrow.addEventListener('change',()=>shot(current))
@@ -106,3 +106,25 @@ $('#runner').onsubmit=event=>{
   w.postMessage(q)
  }catch{failed()}
 }
+
+const skies = all('button[data-sky]')
+function updateSky(button) {
+ const time=button.dataset.sky
+ skies.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+ const scene=$('#environment')
+ scene.src='media/'+time+'.jpg'
+ scene.alt='FeiMo Flow '+(time==='day'?'日光':'星夜')+'下的油画登录页'
+}
+skies.forEach(button=>button.addEventListener('click',()=>updateSky(button)))
+function openDemo(){
+ const target=document.getElementById(location.hash.slice(1))
+ const details=target?.closest('details.demo')
+ if(!details)return
+ details.open=true
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
+}
+window.addEventListener('hashchange',openDemo)
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ if(location.hash===a.hash)openDemo()
+}))
+openDemo()
