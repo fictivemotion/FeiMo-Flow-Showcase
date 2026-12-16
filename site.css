@@ -156,3 +156,40 @@ figcaption{font-size:12px;margin-top:16px}.steps button{gap:12px;padding:16px 0}
 @media(max-width:365px){.intro p{font-size:13px}.actions{font-size:13px;gap:12px}.watch{padding:12px 15px}.character .switch button,.lab .switch button{padding:9px}.capture figcaption{font-size:11px}.base{font-size:10px}footer{gap:12px}}
 @media(max-height:500px) and (orientation:landscape){dialog{width:min(92vw,calc((100dvh - 70px)*1.77))}.bar{padding:0 10px;font-size:13px;height:34px}#close{font-size:23px;height:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+h1 span{white-space:nowrap}
+.visual-actions,#screens figcaption,.screen-pager{display:flex;align-items:center;justify-content:space-between}
+.visual-actions{margin-bottom:28px;gap:10px}
+.visual-actions .kicker{margin:0}
+.main-preview{font-weight:650;background:var(--ink);color:#fff;padding:11px 21px;line-height:1.5}
+.main-preview:hover{background:var(--blue);color:white}
+#screens{margin-top:46px}
+.screen-picker{display:flex;gap:6px;position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:5px 0 15px}
+.screen-picker::-webkit-scrollbar{display:none}
+.screen-picker button{flex:1 0 auto;padding:8px 9px;font-size:15px;border-radius:40px;color:var(--dim);font-weight:600}
+@media(max-width:1250px){.screen-picker{mask-image:linear-gradient(90deg,#000 96%,transparent)}}
+.screen-picker:has(button:last-child[aria-pressed=true]){mask-image:none}
+.screen-picker button:focus-visible{outline-offset:-2px}
+.screen-picker button:hover{background:#e3eaf1}
+.screen-picker button[aria-pressed=true]{background:var(--ink);color:white}
+.panorama{display:block;cursor:zoom-in;border-radius:26px;overflow:hidden;touch-action:pan-y pinch-zoom}
+.panorama img{width:100%;height:auto}
+#screens figcaption{margin:17px 0 0;text-align:left;gap:20px;font-size:16px;color:var(--dim)}
+.screen-pager{gap:14px;flex:none;font-size:14px;font-variant-numeric:tabular-nums}
+.screen-pager button{width:42px;height:42px;line-height:1;border-radius:50%;background:#e1e9f2;color:var(--ink);font-size:22px}
+.screen-pager button:hover{background:#d4dfef}
+@media(max-width:740px){
+ .intro h1{font-size:clamp(41px,11.2vw,62px);line-height:1.16;max-width:6em;letter-spacing:-.048em}
+ .intro p{max-width:24em}
+ .visual-actions{margin-bottom:20px}
+ .main-preview{font-size:13px;padding:10px 13px;gap:5px}
+ .main-preview small{margin:0}
+ #screens{margin-top:25px}
+ .screen-picker{gap:2px;padding-bottom:12px}
+ .screen-picker button{font-size:14px;padding:9px 13px}
+ .panorama{border-radius:15px}
+ #screens figcaption{flex-direction:column;gap:12px;align-items:flex-start;font-size:14px;margin-top:11px}
+ #pair-caption{min-height:3.4em}
+ .screen-pager{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){.screen-picker{scroll-behavior:auto}}

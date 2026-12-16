@@ -6,15 +6,16 @@ let opener
 all('[data-film]').forEach(button=>button.onclick=()=>{
   opener=button
   const id=button.dataset.film, card=$('.reel [data-film="'+id+'"]')
+  const version=id==='short'?'103':'102'
   const label=card.querySelector('strong').textContent
   $('#filmname').textContent=label
   movie.poster=card.querySelector('img').src
-  movie.src='media/'+id+'.mp4?v=102'
+  movie.src='media/'+id+'.mp4?v='+version
   const track=document.createElement('track')
-  Object.assign(track,{kind:'captions',label:'中文',srclang:'zh',src:'media/'+id+'.vtt?v=102'})
+  Object.assign(track,{kind:'captions',label:'中文',srclang:'zh',src:'media/'+id+'.vtt?v='+version})
   movie.replaceChildren(track)
   $('#direct').href=movie.src
-  $('#captions').href='media/'+id+'.srt?v=102'
+  $('#captions').href='media/'+id+'.srt?v='+version
   $('#captions').download='FeiMo Flow · '+label+'.srt'
   viewer.showModal()
   if(button.dataset.time) movie.currentTime=Number(button.dataset.time)
@@ -128,3 +129,40 @@ $('#runner').onsubmit=event=>{
   w.postMessage(q)
  }catch{failed()}
 }
+
+const pages=all('[data-screen]')
+const rail=$('.screen-picker'), preview=$('.panorama')
+let selected=0, swipe=null
+function showPair(i){
+  selected=(i+pages.length)%pages.length
+  const b=pages[selected], key=b.dataset.screen, label=b.textContent
+  pages.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
+  const url='screens/'+key+'.jpg'
+  picture($('#pair'),url,label+' · 桌面与手机完整界面')
+  preview.href='media/'+url
+  preview.setAttribute('aria-label','放大查看'+label+'双端全图')
+  $('#pair-caption').textContent=b.dataset.caption
+  $('#pair-count').textContent=String(selected+1).padStart(2,'0')+' / '+pages.length
+  rail.scrollTo({left:b.offsetLeft+(b.clientWidth-rail.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'})
+}
+pages.forEach((b,i)=>b.onclick=()=>showPair(i))
+$('#pair-prev').onclick=()=>showPair(selected-1)
+$('#pair-next').onclick=()=>showPair(selected+1)
+$('#screens').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return
+  e.preventDefault()
+  showPair(selected+(e.key==='ArrowLeft'?-1:1))
+  if(rail.contains(document.activeElement))pages[selected].focus({preventScroll:true})
+})
+preview.addEventListener('touchstart',e=>{
+  swipe=e.touches.length===1?e.touches[0]:null
+},{passive:true})
+preview.addEventListener('touchend',e=>{
+  if(!swipe)return
+  const end=e.changedTouches[0],dx=end.clientX-swipe.clientX,dy=end.clientY-swipe.clientY
+  swipe=null
+  if(Math.abs(dx)>45 && Math.abs(dx)>1.6*Math.abs(dy)){
+    if(e.cancelable)e.preventDefault()
+    showPair(selected+(dx<0?1:-1))
+  }
+},{passive:false})
