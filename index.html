@@ -1,146 +1,118 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FeiMo Flow · 从生活记录流到个人 AI 管家</title>
-<meta name="description" content="由 AI 组织的 All in One 生活记录工具。以个人上下文连接生活、日程、研究、阅读和音频创作，探索一个人和 AI 如何形成长期的协作关系。">
-<meta property="og:title" content="FeiMo Flow · 从生活记录流到个人 AI 管家">
-<meta property="og:image" content="https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/day.jpg">
-<meta property="og:description" content="一款由 AI 组织的生活记录工具。阅读 Windows 与 Android 双端产品设计手记，观看使用演示。">
-<link rel="icon" href="media/mark.png"><link rel="stylesheet" href="site.css">
-<script src="check.js" defer></script><script src="site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FeiMo Flow · 记得你在意的事</title>
+<meta name="description" content="一款从日常记录中了解你的个人 AI 管家。看 FeiMo 如何记住长期偏好、按时追踪新进展，以及油画、玻璃与动作如何改变人和 AI 相处的方式。">
+<meta name="theme-color" content="#10284a">
+<link rel="canonical" href="https://fictivemotion.github.io/FeiMo-Flow-Showcase/">
+<meta property="og:title" content="FeiMo Flow · 记得你在意的事。">
+<meta property="og:description" content="一条贯穿生活和工作的记录流，一个会持续跟进的 Personal Agent。三支产品影片，六页设计手记。">
+<meta property="og:image" content="https://fictivemotion.github.io/FeiMo-Flow-Showcase/media/landscape.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/mark.png">
+<link rel="stylesheet" href="site.css?v=102">
+<script src="site.js?v=102" defer></script>
 </head>
 <body>
-<header class="wrap">
-<a href="./" class="brand"><img src="media/mark.png" alt="">FeiMo Flow</a>
-<nav aria-label="案例导航"><a href="#vision">产品设计</a><a href="#companion">人机交互</a><a href="#visual">视觉体系</a><a href="#lab">交互演示</a><a class="pdf" href="FeiMo-Flow.pdf" target="_blank" rel="noopener">设计手记 <span>↗</span></a></nav>
+<a href="#films" class="skip">跳到影片</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.9a1.65 1.65 0 0 1 2.5-1.4l12 7.1a1.64 1.64 0 0 1 0 2.8l-12 7.1A1.65 1.65 0 0 1 6 19Z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="hero" id="top">
+<picture class="field"><source media="(max-width:650px)" srcset="media/meadow-tall.webp"><img src="media/landscape.jpg" alt="" fetchpriority="high"></picture>
+<div class="nav wrap"><a class="brand" href="#top"><img src="media/mark.png" alt="" width="36" height="36">FeiMo Flow</a>
+<nav aria-label="作品导览"><a href="#films">影片</a><a href="#vision">产品设计</a><a href="#agent">Personal Agent</a><a href="#visual">界面美学</a></nav>
+<a class="pdf" href="FeiMo-Flow.pdf?v=102" target="_blank" rel="noopener">设计手记 <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="intro wrap">
+<div class="eyebrow"><span></span> PERSONAL AGENT</div>
+<h1>记得你在意的事。</h1>
+<p>FeiMo 把日常记录、阅读和工作连成一条线。<br>从交谈中记住你的目标，按时带回新进展。</p>
+<div class="actions"><button class="watch" data-film="short"><svg><use href="#play"/></svg>观看主片 <small>00:42</small></button><a href="#agent">了解个人 AI 管家 <span>↓</span></a></div>
+</div>
+<div class="base wrap"><span>独立产品设计与开发</span><i></i> Windows&nbsp; / &nbsp;Android</div>
 </header>
 <main>
-<section class="scenery">
-  <div class="hero wrap">
-    <div class="copy">
-      <p class="eyebrow">FeiMo Flow　 /　 Windows &amp; Android</p>
-      <h1>从生活记录流<br>到个人 AI 管家</h1>
-      <p>我想做一个能长期理解个人生活、主动协助工作与日常安排的 AI 管家。为此，我把生活、日程、研究、阅读和音频创作整合在一款由 AI 组织的工具里。</p>
-      <div class="actions"><button class="play" data-film="story"><b></b>观看演示 <small>01:32</small></button><button class="quick" data-film="short">30 秒速览 <span>↗</span></button></div>
-    </div>
-    <div class="partner"><picture><source media="(prefers-reduced-motion:reduce)" srcset="media/still.webp"><img src="media/listening.webp" fetchpriority="high" alt="草地上，毛绒伙伴 FeiMo 正侧耳聆听"></picture></div>
-  </div>
-</section>
-<section class="wrap roles"><div><h3>个人项目</h3><p>独立设计与开发</p></div><div><h3>我的职责</h3><p>产品定义、信息架构、交互与视觉设计、双端实现</p></div><div><h3>工作方式</h3><p>AI 辅助原型探索、开发与验证</p></div></section>
-<section class="wrap essay" id="vision">
-  <p class="mini">01 <i></i> 产品架构　 /　 All in One</p>
-  <h2>一个人的生活，本来就是相互关联的</h2>
-  <div class="why">
-    <p>工作进度在文档和会议里，时间安排在日历里，生活状态又在另一批记录里。真正做决定时，人会把这些因素放在一起考虑。我希望 AI 也能有这样的条件。</p>
-    <p>从 Note 到 Flow，我最初关注的是如何把一篇文档写好、收好。后来我更关心信息在工作与生活中怎样产生、发生联系、转化为行动，并持续影响下一次判断。</p>
-  </div>
-  <div class="architecture" aria-label="从自然表达到主动服务">
-    <div><h3>人自然地表达</h3><p>语音与文字</p><p>图片与资料</p><p>阅读与批注</p><p>会议与讨论</p></div>
-    <div class="current"><h3>AI 组织信息</h3><p>统一的生活记录流</p><p>保留原文、识别意图、关联时间与来源</p></div>
-    <div><h3>工具各取所需</h3><p>饮食与运动</p><p>账单与日程</p><p>记忆与笔记</p><p>研究与创作</p></div>
-    <div><h3>回到人的处境</h3><p>回顾与检索</p><p>主动提醒</p><p>辅助判断</p><p>继续执行</p></div>
-  </div>
-  <div class="reason"><h3>为什么把这么多工具放进一句话里？</h3>
-  <p>我们希望 AI 拥有丰富的上下文，可要求用户记录得越细，用户就越难坚持。我把分类和整理交给 FeiMo。人可以顺着自己的思路说一段话，它负责识别里面的运动、饮食、账单、日程和记忆。每个模块都能继续使用自己的那部分信息，时间线上仍然保留着用户完整的表达。</p></div>
-</section>
-<section id="assistant" class="tint"><div class="wrap essay">
-  <p class="mini">02 <i></i> AI 设计　 /　 上下文与主动服务</p>
-  <h2>一个好管家，如何形成自己的判断？</h2>
-  <p class="lead">把 FeiMo 放在首页，相当于重新分配了谁来发起一次交互的权利。用户有明确需求时可以直接表达。用户还没提问时，FeiMo 也可以根据已经发生的变化，把值得关注的内容放到眼前。</p>
-  <div class="principles">
-    <div><h3>记住什么</h3><p>日记描述当时的感受，任务有明确的进度，个人偏好也会改变。FeiMo 结合当前问题和所在页面，从允许参考的资料里找出相关片段。用户对记忆的修订也会影响后续引用。</p></div>
-    <div><h3>何时出现</h3><p>时间和任务状态的变化也能触发服务。本地先识别日程冲突、临近事项和待整理的内容，再让更重要的事优先出现在首页。用户可以推迟、略过，或请 AI 进一步分析。</p></div>
-    <div><h3>如何帮忙</h3><p>建议应当有通往行动的路径。会议可以继续转写、提取决策并形成待办。研究资料可以转为适合收听的内容。处理结果沉淀到原有工具中，也为下一次对话补充信息。</p></div>
-  </div>
-  <div class="next"><h3>下一步，探索个人 AI 的自主进化</h3><p>我希望 FeiMo 逐渐知道哪些信息长期有效，哪些已经过时。它能从建议被采纳、推迟、修改和忽略的规律中，逐步调整主动服务的时机、频率和表达方式。个人偏好也要能被查看、修改和遗忘。</p></div>
-</div></section>
-<section class="wrap essay" id="companion">
-  <p class="mini">03 <i></i> 情感化设计　 /　 陪伴与反馈</p>
-  <h2>让人愿意开口，也让等待有回应</h2>
-  <div class="feelings" aria-label="FeiMo 的状态动作">
-    <div><img loading="lazy" src="media/still.webp" alt="侧耳扶住耳机"><span>聆听</span></div>
-    <div><img loading="lazy" src="media/sending.webp" alt="戴着耳机低头写字"><span>转写</span></div>
-    <div><img loading="lazy" src="media/thinking.webp" alt="托腮抬眼"><span>思考</span></div>
-    <div><img loading="lazy" src="media/research.webp" alt="拿起放大镜"><span>查找</span></div>
-    <div><img loading="lazy" src="media/done.webp" alt="完成任务的动作"><span>完成</span></div>
-  </div>
-  <div class="together">
-    <div>
-      <h3>给 AI 一个可以相处的形象</h3>
-      <p>圆润的轮廓、毛绒质感、丰富的动作和可定制的外观，都是我为了缩短人与 AI 的心理距离所做的设计。用户可以取名、换装、挑选配色。我希望这种熟悉感能让人更愿意开口，也更愿意持续记录。</p>
-      <h3>把工具的工作过程呈现出来</h3>
-      <p>我让形象承担情绪和状态反馈，同时让进度卡展示工具调用的关键阶段、已完成的工作和可用结果。耗时任务允许用户暂时离开页面。这样，用户可以按照自己的节奏安排注意力。</p>
-    </div>
-    <div class="moment"><img src="media/voice.jpg" alt="语音录入时，助手的姿态和波形随之变化" loading="lazy"><img src="media/progress.jpg" alt="从用户选定笔记到脚本、合成与播放的阶段反馈" loading="lazy"></div>
-  </div>
-</section>
-<section id="visual" class="tint"><div class="wrap essay">
-  <p class="mini">04 <i></i> 视觉美学　 /　 场景与光线</p>
-  <h2>用油画建立氛围，让像素回应触碰</h2>
-  <p class="lead">我想让 FeiMo Flow 同时容纳两种状态。它能让人放松地表达私人感受，也能陪伴人长时间阅读和工作。风景与笔触建立空间感，光线、天气和冷暖变化带来时间感。半调网点和像素从画面局部取色，随触碰和风产生变化。</p>
-  <div class="panorama">
-    <picture><source media="(max-width:640px)" srcset="media/phone.jpg"><img src="media/day.jpg" id="environment" width="1340" height="831" alt="FeiMo Flow 日光下的油画登录页" loading="lazy"></picture>
-    <div class="moods" role="group" aria-label="比较桌面登录页的光线"><button aria-pressed="true" data-sky="day">日光</button><button aria-pressed="false" data-sky="night">星夜</button></div>
-    <img src="media/phone.jpg" width="393" height="852" loading="lazy" alt="手机竖屏登录页，保留树木纵向留白" class="mobileShot">
-  </div>
-  <div class="folio"><img loading="lazy" src="media/editor.jpg" width="1348" height="845" alt="FeiMo Flow 桌面端的导航、编辑器与助手"><div>
-    <h3>为内容留出呼吸感</h3>
-    <p>我把界面分成三个层次。环境层承载风景和情绪。内容层用干净、稳定的表面托住正文和数据。操作层用轻薄的玻璃胶囊、输入框与浮动控件表达可交互性。</p>
-    <p>页首保留笔触与半调，向正文延伸时让背景逐渐柔化。标题字重、正文行距和阅读宽度建立秩序。桌面端让正文和助手并排，手机端把常用操作放到拇指容易触及的位置。</p>
-  </div></div>
-  <div class="more"><a href="FeiMo-Flow.pdf" target="_blank" rel="noopener">阅读完整设计手记 ↗</a><a href="FeiMo-Flow-Brief.pdf" target="_blank" rel="noopener">一页概览 ↗</a></div>
-</div></section>
-<section class="wrap essay practice" id="lab">
-  <p class="mini">05 <i></i> AI Coding　 /　 原型与交付</p>
-  <h2>把设计判断放进可运行的产品</h2>
-  <p class="lead">我用 AI 推演不同的交互方案，把关键分歧做成可以运行的原型，再把预期行为整理成可重复的测试条件。我负责决定产品要改善哪种体验、怎么取舍以及什么表现算合格。</p>
-  <div class="more"><a href="#flow">跨模块协作</a><a href="#try">语音校验</a><a href="#eval">检索实验</a></div>
-</section>
-<details class="demo" id="flow"><summary class="wrap">从资料库到双人播客　/　交互实录</summary><section class="feature"><div class="wrap featurein">
-<div><div class="mini">产品实录 <i></i> Windows & Android</div><h2>“把那篇笔记，<br>做成双人播客。”</h2><button data-film="story" data-time="30.5" class="outline"><b></b>从选材开始看 <small>00:30</small></button></div>
-<div class="dial" aria-hidden="true"></div><div class="angle"><img src="media/play.webp" alt="FeiMo 开始播放咖啡馆播客，同时合成后续段落"></div>
-</div></section>
-<section class="wrap decisions"><div>
-<h2>从笔记到双人播客</h2>
-<p>研究资料进入播客，意味着用户可以根据自己的时间和场景，改变知识的使用方式。FeiMo 将选材、改编、配音和播放组织在同一次请求中。</p>
-<div class="steps">
-<button aria-pressed="true" data-shot="choose"><strong>01</strong><span><u>先问清“那篇”是哪篇</u><span>用候选目录缩小范围。遇到相近的笔记，只补问缺失的选择，沿用原来的风格和要求。</span></span></button>
-<button aria-pressed="false" data-shot="play"><strong>02</strong><span><u>先听第一段，再等下一段</u><span>写好脚本后逐段合成、缓存。播放进度与制作进度分开，暂停收听时仍能继续制作。</span></span></button>
-<button aria-pressed="false" data-shot="outside"><strong>03</strong><span><u>人可以离开对话页</u><span>切回资料库，唱片仍在。展开播放条就能暂停、调速。应用进程结束后，未完成的制作可手动续作。</span></span></button>
-<button aria-pressed="false" data-shot="transcript"><strong>04</strong><span><u>一键回到听漏的那句话</u><span>把原本用于合成的分段脚本变成逐句导航。点一句就跳转，省去在进度条上反复试探。</span></span></button>
-</div></div>
-<figure class="device"><img id="screen" src="media/choose.webp" alt="多篇资料候选，点击选择原文"><figcaption>01 / 04　选定原文</figcaption></figure>
-</section>
-</details>
-<details class="demo" id="try"><summary class="wrap">语音润色与原始记录　/　动手体验</summary><section class="light"><div class="wrap"><div class="cols">
-<div><div class="mini">试一试 <i></i> 数字校验</div>
-<h2>语音记录的数字校验</h2>
-<p>模型负责去掉口头重复、补标点。涉及金额、时间和份量时，程序再比对两段文字里的数字。你可以修改示例里的润色结果，试一次提交。</p>
-<p class="muted">直接运行应用的校验函数。输入只在本页处理，不访问麦克风，不调用模型，也不写入账本。</p></div>
-<div class="sandbox"><div class="raw"><img src="media/finance.webp" alt=""><div><label>语音转写</label><strong>今天午饭花了 28.5 元</strong></div></div>
-<label for="rewrite">模拟润色结果</label><input id="rewrite" type="text" maxlength="60" autocomplete="off" value="今天午饭花了 285 元。">
-<div class="testactions"><button id="verify" class="play">模拟上滑提交</button><button id="swap" class="txt">改回 28.5 元</button></div>
-<div id="output" role="status" aria-live="polite">试试保留数字，只改文字或标点。</div></div></div>
-<div class="limit"><b>这条规则的边界</b><span>如果语音识别一开始就听错了金额，数字比对也发现不了。所以保存前，还要能逐条检查、取消勾选。</span></div></div></section>
-</details>
-<details class="demo" id="eval"><summary class="wrap">上下文检索与证据保留　/　复现实验</summary><section class="eval"><div class="wrap">
-<div class="mini">可复现实验 <i></i> 证据保留</div><h2>换个问法，还能找到吗？</h2>
-<p>把同一个编号 NT-17 依次放在 900 页模拟材料的 30 个不同位置。每次最多取 45,000 个字符，同时保留编号和对应页码才算命中。切换下面的条件，查看哪些位置被找到了。</p>
-<div class="variants" role="group" aria-label="实验条件">
-<button data-v="0" aria-pressed="false">直接截取开头</button><button data-v="1" aria-pressed="true">使用原文关键词</button><button data-v="2" aria-pressed="false">换种问法</button>
+<section class="wrap section films" id="films">
+<div class="topline"><h2>三支影片，走近 FeiMo。</h2><a class="textlink" href="FeiMo-Flow-Brief.pdf?v=102" target="_blank" rel="noopener">一页看懂产品 <svg><use href="#arrow"/></svg></a></div>
+<div class="reel">
+<button data-film="short"><span class="image"><img src="media/cover-sm.jpg?v=102" alt=""><i><svg><use href="#play"/></svg></i><time>00:42</time></span><span class="type">品牌主片</span><strong>记得你在意的事</strong></button>
+<button data-film="story"><span class="image"><img src="media/cover.jpg?v=102" alt=""><i><svg><use href="#play"/></svg></i><time>01:00</time></span><span class="type">产品理念 · 中文旁白</span><strong>让关心的事持续下去</strong></button>
+<button data-film="design"><span class="image"><img src="media/cover-design.jpg?v=102" alt=""><i><svg><use href="#play"/></svg></i><time>00:26</time></span><span class="type">界面与动效</span><strong>给日常留一点呼吸</strong></button>
 </div>
-<form id="runner">
-<div><label for="prompt">自己换个问法</label><span>本机运行，无需上传</span></div>
-<div class="ask"><input id="prompt" maxlength="52" required placeholder="例如，过河的桥有多陡？" autocomplete="off"><button type="submit">运行实验 <span>→</span></button></div>
-<div id="notice" role="status" aria-live="polite">目标段落写着“步行桥坡度与 NT-17 坐标的关系”。试试只保留意思，换掉关键词。</div>
-</form>
-<div class="chart"><div class="metric"><strong id="hits">30</strong> / 30</div><div class="plot"><b id="query"></b><div id="blocks"></div><div class="scale"><span>第 15 页</span><span>第 885 页</span></div></div></div>
-<div class="result"><p>只看开头命中 1 次，词项检索命中 30 次。换成「人行天桥」等表述后，只剩 3 次。下一步我会保持问题含义一致，用人工标注的真实问法比较同义扩展与语义检索，同时记录误召回和耗时。</p><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase/tree/main/eval" target="_blank" rel="noopener">复现实验 ↗</a></div>
-<small>单一模板的合成压力测试，衡量片段是否保留。两种问法也改变了信息范围，结果不能代表真实问答准确率。</small>
+<noscript><p>直接播放 <a href="media/short.mp4?v=102">主片</a> · <a href="media/story.mp4?v=102">产品理念</a> · <a href="media/design.mp4?v=102">美学片</a></p></noscript>
+</section>
+
+<section id="vision" class="paper section">
+<div class="wrap">
+<div class="kicker">01 &nbsp; / &nbsp; 产品设计</div>
+<div class="split"><h2>生活与工作，<br>原本就有交集。</h2>
+<p>沿河散步时记下的一段感受，可能正是下次读书会要讨论的问题。可当它分别留在日记、书摘和日历里，想把它们联系起来，还得靠自己记得。<br><br>在 FeiMo Flow 里，All in One 意味着不同工具共享同一条生活记录流。人可以顺着自己的思路表达，AI 负责整理。等到要用的时候，再从不同地方找回同一件事的来龙去脉。</p></div>
+<figure class="workspace" id="flow"><img src="media/workspace.webp" loading="lazy" width="1720" height="1140" alt="工作台右侧的 FeiMo 结合阅读偏好、河岸步行记录和读书会笔记给出选址建议，展开本轮参考可核对原文"><img class="detail" src="media/chat.jpg" alt="" loading="lazy"><figcaption>工作台实录　·　准备一场河岸读书会</figcaption></figure>
+<div class="thirds">
+<article><h3>随手记录，分处使用</h3><p>说话时不用先挑工具。饮食、运动、账单和待办自动归位，时间线保留它们发生时的联系。想看趋势或重新安排时间，再进入各自的视图。</p></article>
+<article><h3>提问时，找回相关经历</h3><p>选读书会的地点，既要知道大家想读什么，也要知道沿岸哪里适合长坐。FeiMo 按问题选取相关记录，需要新信息时再联网。展开来源，可以回到原文。</p></article>
+<article><h3>让想法换一种方式延续</h3><p>研究时在原文里批注，写作时从图谱找回关联，离开书桌后，还可以把资料做成双人播客。换了场景，也能接着想同一个问题。</p></article>
+</div></div>
+</section>
+
+<section id="agent" class="dark section">
+<div class="wrap" id="assistant">
+<div class="kicker">02 &nbsp; / &nbsp; PERSONAL AGENT</div>
+<div class="split"><h2>一次对话结束了。<br><em>关注还在继续。</em></h2>
+<p>研究一座城市的无障碍出行，今天找到的资料，过几周就可能有新进展。我希望 FeiMo 能记得我为什么关心这件事，按约定替我继续查，等我回来，已经有一份能追溯到原文的早报。</p></div>
+<div class="case" id="try">
+<div class="steps" role="group" aria-label="查看城市设计早报的四个环节">
+<button data-step="memoryrow" aria-pressed="true"><b>01</b><span>从交流里记住研究方向<i>聊起最近的研究时，FeiMo 可以主动留下一条记忆。偏好可以长期保留，阶段目标可以设定参考期限。到期后，旧目标退出日常建议，记录仍可查阅。</i></span></button>
+<button data-step="allow" aria-pressed="false"><b>02</b><span>为这份早报挑选记忆<i>城市设计早报需要知道你在研究步行体验。周末喜欢在哪儿读书，可以留给下一次选址。你能为每个任务单独选择它需要的背景。</i></span></button>
+<button data-step="sub" aria-pressed="false"><b>03</b><span>约好每天早上八点<i>把关注的方向、希望查阅的网站和时间交给定时助手。它按计划检索，结合所选记忆整理新进展，附上原文链接，方便继续阅读。</i></span></button>
+<button data-step="remote" aria-pressed="false"><b>04</b><span>关掉电脑，也能继续<i>开通云端执行后，任务可在设备离线时按时运行。下次打开 FeiMo，就能在「报告」里回看结果。本机任务则在应用运行时执行，错过的任务会在重开后补跑。</i></span></button>
+</div>
+<figure class="capture"><div class="shots"><img id="example" src="media/memoryrow.jpg" loading="lazy" alt="记忆列表中的研究方向与阅读偏好，分别有期限和长期保留"></div><figcaption aria-live="polite" id="example-label">01　/　记忆与参考期限</figcaption></figure>
+</div>
+<div class="agentnote"><button class="textlink" data-film="story" data-time="14.6"><svg><use href="#play"/></svg> 从记忆设置开始看</button><p>云端执行处于授权试用阶段。云端订阅保存选中的记忆文字，之后如需更新或撤回，可编辑订阅并重新保存。</p></div>
 </div></section>
+
+<section class="section wrap buddy" id="companion">
+<div class="kicker">03 &nbsp; / &nbsp; 人与 AI 的交互</div>
+<div class="split"><h2>让人愿意开口，<br>也能安心等待。</h2>
+<p>记录常常发生在想法还没成形的时候。我希望人们愿意对 FeiMo 说出这些片段。于是，我给它做了一个可以取名、换装的绒毛分身。耳机、眼神和手里的动作，成了它回应你的方式。</p></div>
+<div class="duet">
+<div class="character"><img src="media/listening.webp" alt="戴着耳机倾听的 FeiMo" id="face" loading="lazy"><div class="switch" role="group" aria-label="预览 FeiMo 在不同阶段的动作"><button data-face="listening" aria-pressed="true">倾听</button><button data-face="research" aria-pressed="false">查找</button><button data-face="sending" aria-pressed="false">整理</button><button data-face="done" aria-pressed="false">完成</button></div></div>
+<div class="process"><div><h3>看一眼，就知道它在忙什么。</h3><p>做一段双人播客需要时间。你能看到 FeiMo 在核对资料、撰写播客稿，还是合成声音。扫一眼动作就知道它还在忙，想看细节时，再展开工具记录。</p></div><img src="media/progress.jpg?v=102" loading="lazy" alt="移动端实录，播客稿已写好，进度栏展示正在逐段合成语音"></div>
+</div></section>
+
+<section class="section paper" id="visual">
+<div class="wrap">
+<div class="kicker">04 &nbsp; / &nbsp; 界面美学</div>
+<div class="split"><h2>把风景留在身边。<br>把目光还给内容。</h2><p>打开应用时，整幅油画铺满屏幕。触碰画面，笔触在指尖附近散成细小的半调网点。进入工作区后，风景退到页眉，留出宽松的行距和页边。人从欣赏风景到专心阅读，界面也随之安静下来。</p></div>
+<figure class="scenery"><img src="media/day.jpg" id="environment" loading="lazy" width="1340" height="831" alt="日光下的油画登录页"><div class="switch" role="group" aria-label="切换登录页光线"><button data-sky="day" aria-pressed="true">日光</button><button data-sky="night" aria-pressed="false">初雪</button></div></figure>
+<div class="textures"><div>
+<h3>玻璃，也有不同的天气。</h3><p>清透玻璃让底下的颜色透出来，雾气柔化画面的明暗，雨水让光在水滴边缘聚拢。切换材质，看看同一块工具面板怎样与背景相处。</p>
+<div class="switch" role="group" aria-label="切换工具面板的玻璃材质"><button data-lens="0" aria-pressed="true">清透</button><button data-lens="1" aria-pressed="false">雾气</button><button data-lens="2" aria-pressed="false">雨水</button></div>
+<h3>视线跟着手指走。</h3><p>向上滚动时，文字靠近悬浮栏才逐渐模糊，正文中央始终清晰。翻过书架，封面随手势转向正面。动效告诉你，刚才的内容去了哪里。</p>
+<button class="textlink" data-film="design" data-time="11.2"><svg><use href="#play"/></svg> 看渐进模糊与翻页动效</button>
+</div><img src="media/lens0.webp" loading="lazy" alt="清透玻璃文字样式面板" id="lens" width="768" height="820"></div>
+</div></section>
+<section id="lab" class="wrap section end">
+<div class="kicker">05 &nbsp; / &nbsp; 设计手记</div>
+<div class="split"><h2>关于这件作品。</h2><p>我独立完成了 FeiMo Flow 的产品定义、信息架构、交互和视觉设计，并与 AI 协作开发、测试和交付 Windows 与 Android 两端。设计手记记录了从生活记录流走向个人 AI 管家的几次关键选择。</p></div>
+<div class="resources"><a href="FeiMo-Flow.pdf?v=102" target="_blank" rel="noopener">产品设计手记 <small>PDF · 6 页</small><svg><use href="#arrow"/></svg></a><a href="FeiMo-Flow-Brief.pdf?v=102" target="_blank" rel="noopener">项目概览 <small>PDF · 1 页</small><svg><use href="#arrow"/></svg></a></div>
+<details id="eval" class="demo"><summary>设计实验　·　AI 找回了哪些证据？</summary>
+<div class="lab"><p>只给模型一部分资料时，哪些线索会丢失？我把同一条步行桥线索依次放进一份 900 页合成材料的 30 个位置，再比较三种检索条件。每个色块代表一次测试，蓝色表示线索进入了模型可见的文本。</p>
+<div class="switch" role="group" aria-label="切换检索条件"><button data-v aria-pressed="false">截取开头</button><button data-v aria-pressed="true">关键词提问</button><button data-v aria-pressed="false">换种问法</button></div>
+<div class="topline"><span id="query"></span><span><strong id="hits"></strong> / 30</span></div><div id="blocks" role="img"></div>
+<form id="runner"><label for="prompt">用自己的问法试试，计算在本机运行。</label><div><input id="prompt" maxlength="52" placeholder="过河的桥有多陡？" required autocomplete="off"><button>运行实验</button></div></form>
+<p id="notice" role="status">这项早期实验衡量资料能否进入上下文。换种问法后，原有词项减少，命中随之下降。结果只反映这份材料上的检索表现。</p>
+<a class="textlink" href="https://github.com/fictivemotion/FeiMo-Flow-Showcase/tree/main/eval" target="_blank" rel="noopener">查看实验设计与复现脚本 <svg><use href="#arrow"/></svg></a></div>
 </details>
-<section class="wrap sources"><p>桌面录屏来自 Windows 客户端，手机录屏使用模拟 WebView。演示采用示例资料、模拟模型响应及千问合成语音，等待经过剪辑。常规笔记保存在本机，云端模型按任务使用所需资料，账号同步范围可选。</p></section></main>
-<footer class="wrap"><a class="brand" href="#"><img src="media/mark.png" alt="">FeiMo Flow</a><a href="FeiMo-Flow.pdf">设计手记 ↗</a><a href="FeiMo-Flow-Brief.pdf">一页概览 ↗</a><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase">GitHub ↗</a></footer>
-<dialog id="viewer" aria-label="演示视频"><div class="titlebar"><span id="filmname">产品演示</span><button id="close" aria-label="关闭视频">×</button></div><video controls playsinline preload="none" id="player" controlslist="nodownload"></video><a href="media/story.mp4" id="direct" target="_blank" rel="noopener">直接打开视频 ↗</a></dialog>
+<p class="note">影片使用演示空间中的应用实录，经剪辑、变速和配乐。记忆与定时助手录自 Windows 1.0.2，部分阅读、知识工具与移动端镜头沿用早期版本。演示订阅保存在本机，云端镜头展示服务设置与报告入口。</p>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="media/mark.png" width="28" height="28" loading="lazy" alt="">FeiMo Flow</a><a href="https://github.com/fictivemotion/FeiMo-Flow-Showcase">GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="viewer" aria-labelledby="filmname"><div class="bar"><span id="filmname"></span><button id="close" aria-label="关闭播放" autofocus>×</button></div><video id="player" controls playsinline preload="metadata"></video><div class="bar lower"><a id="direct" target="_blank" rel="noopener">单独打开影片 ↗</a><a id="captions" download>下载中文字幕 ↓</a></div></dialog>
 </body></html>

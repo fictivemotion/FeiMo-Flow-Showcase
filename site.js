@@ -1,61 +1,83 @@
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const $=selector=>document.querySelector(selector)
+const all=selector=>[...document.querySelectorAll(selector)]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const viewer=$('#viewer'), movie=$('#player')
-for(let j=0;j<88;j++){
- const bar=document.createElement('i')
- bar.style.height=10+85*Math.abs(Math.sin(j*.26)*Math.cos(j*.51))+'%'
- bar.style.animationDelay=-.17*j+'s'
- $('.dial').append(bar)
-}
-let initiator
+let opener
 all('[data-film]').forEach(button=>button.onclick=()=>{
- initiator=button
- const id=button.dataset.film,short=id==='short'
- viewer.classList.toggle('portrait',short)
- $('#filmname').textContent=short?'30 秒速览':'产品演示与检索实验'
- movie.src='media/'+id+'.mp4'
- movie.poster='media/'+(short?'cover-sm':'cover')+'.jpg'
- $('#direct').href=movie.src
- viewer.showModal()
- movie.currentTime=Number(button.dataset.time||0)
- movie.play().catch(()=>{})
+  opener=button
+  const id=button.dataset.film, card=$('.reel [data-film="'+id+'"]')
+  const label=card.querySelector('strong').textContent
+  $('#filmname').textContent=label
+  movie.poster=card.querySelector('img').src
+  movie.src='media/'+id+'.mp4?v=102'
+  const track=document.createElement('track')
+  Object.assign(track,{kind:'captions',label:'中文',srclang:'zh',src:'media/'+id+'.vtt?v=102'})
+  movie.replaceChildren(track)
+  $('#direct').href=movie.src
+  $('#captions').href='media/'+id+'.srt?v=102'
+  $('#captions').download='FeiMo Flow · '+label+'.srt'
+  viewer.showModal()
+  if(button.dataset.time) movie.currentTime=Number(button.dataset.time)
+  movie.play().catch(()=>{})
 })
 $('#close').onclick=()=>viewer.close()
-viewer.onclick=ev=>{if(ev.target===viewer){const r=viewer.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY>r.bottom||ev.clientY<r.top)viewer.close()}}
-viewer.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load();initiator?.focus({preventScroll:true})}
-let current=0
-const narrow=matchMedia('(max-width:640px)')
-const steps=all('[data-shot]')
-function shot(k){
- current=k
- steps.forEach((el,j)=>el.setAttribute('aria-pressed',String(k===j)))
- const btn=steps[k], label=btn.querySelector('u').textContent
- $('#screen').src='media/'+btn.dataset.shot+'.webp'
- $('#screen').alt=label
- $('.device figcaption').textContent=narrow.matches?btn.querySelector('span span').textContent:'0'+(k+1)+' / 04　'+['选择原文','首段就绪','跨页播放','逐句定位'][k]
+viewer.onclick=e=>{
+  if(e.target!==viewer)return
+  const r=viewer.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()
 }
-steps.forEach((btn,k)=>btn.onclick=()=>shot(k))
-narrow.addEventListener('change',()=>shot(current))
-shot(0)
-const edit=$('#rewrite'),output=$('#output'),raw='今天午饭花了 28.5 元'
-function check(){
- try{
-  const result=checkedPolish(raw,JSON.stringify({text:edit.value}))
-  output.className='good'
-  output.textContent='通过数字和长度检查，下一步核对记录。实际含义仍需由人确认。'
- }catch(e){
-  output.className='bad'
-  output.textContent=e instanceof SyntaxError?'无法读取，请重试。':e.message+'，停止自动提交。保留原话「'+raw+'」。'
- }
+viewer.onclose=()=>{
+  movie.pause()
+  movie.removeAttribute('src')
+  movie.replaceChildren()
+  movie.load()
+  opener?.focus({preventScroll:true})
 }
-$('#verify').onclick=check
-edit.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)check()}
-edit.oninput=()=>{output.className='';output.textContent='修改已就绪，可模拟提交。'}
-$('#swap').onclick=()=>{
- const restore=edit.value!==raw+'。'
- edit.value=restore?raw+'。':'今天午饭花了 285 元。'
- $('#swap').textContent=restore?'再试 285 元':'改回 28.5 元'
- check()
+function controls(key,change){
+  const buttons=all('button[data-'+key+']')
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+    change(btn.dataset[key],i,btn)
+    if(key==='step' && stack.matches && (btn.getBoundingClientRect().top<0 || $('.capture').getBoundingClientRect().bottom>innerHeight))btn.scrollIntoView({block:'start'})
+  })
 }
+function picture(img,path,alt){
+  img.src='media/'+path
+  img.alt=alt
+  if(!reduced.matches)img.animate([{opacity:.52},{opacity:1}],{duration:300,easing:'ease-out'})
+}
+const scenes=['记忆与参考期限','为早报选择相关记忆','本机订阅与下次执行时间','云端服务设置与任务说明']
+const desc=['记忆列表中的研究方向与阅读偏好，分别有期限和长期保留','仅勾选与城市公共空间有关的记忆，未选读书偏好','已订阅的城市设计早报，每天八点执行','定时助手同步页，显示自定义云端服务选项，本次演示使用本机']
+const stack=matchMedia('(max-width:850px)')
+function placeExample(){
+ const figure=$('.capture')
+ if(stack.matches) $('.steps button[aria-pressed="true"]').after(figure)
+ else $('.case').append(figure)
+}
+stack.addEventListener('change',placeExample)
+placeExample()
+controls('step',(name,i)=>{
+  placeExample()
+  picture($('#example'),name+'.jpg',desc[i])
+  $('#example-label').textContent='0'+(i+1)+'　/　'+scenes[i]
+})
+function showFace(name,i){
+  const asset=reduced.matches?(name==='listening'?'still':name):name==='listening'?name:name+'-motion'
+  picture($('#face'),asset+'.webp',['戴着耳机倾听','举起放大镜查找','戴上耳机做记录','举起打勾清单'][i]+'的 FeiMo')
+}
+controls('face',showFace)
+if(reduced.matches)showFace('listening',0)
+reduced.addEventListener('change',()=>$('.character [aria-pressed=true]').click())
+controls('sky',(name,i,btn)=>picture($('#environment'),name+'.jpg',btn.textContent+'下的油画登录页'))
+controls('lens',(name,i,btn)=>picture($('#lens'),'lens'+name+'.webp',btn.textContent+'玻璃文字样式面板'))
+function expandExperiment(){
+  if(location.hash!=='#eval')return
+  $('#eval').open=true
+  requestAnimationFrame(()=>$('#eval').scrollIntoView())
+}
+window.addEventListener('hashchange',expandExperiment)
+expandExperiment()
+
 const names=['固定字数，只截取材料开头','“步行桥的坡度和坐标是多少”','“这座人行天桥倾斜几度”']
 const responses=[[15],Array.from({length:30},(_,i)=>15+i*30),[225,465,705]]
 function choose(k){
@@ -101,30 +123,8 @@ $('#runner').onsubmit=event=>{
     if(count<30){note.textContent='正在本机检索第 '+count+' 个位置，共 30 个。';return}
     stopRun()
     names[3]='“'+q+'”';responses[3]=found;choose(3)
-    note.textContent='已完成。30 个位置中保留了 '+found.length+' 个。命中可能来自均匀采样，不意味着系统理解了问题。'
+    note.textContent='已完成。30 个位置中保留了 '+found.length+' 个。均匀采样也可能命中线索，这里只统计原文保留情况。'
   }
   w.postMessage(q)
  }catch{failed()}
 }
-
-const skies = all('button[data-sky]')
-function updateSky(button) {
- const time=button.dataset.sky
- skies.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
- const scene=$('#environment')
- scene.src='media/'+time+'.jpg'
- scene.alt='FeiMo Flow '+(time==='day'?'日光':'星夜')+'下的油画登录页'
-}
-skies.forEach(button=>button.addEventListener('click',()=>updateSky(button)))
-function openDemo(){
- const target=document.getElementById(location.hash.slice(1))
- const details=target?.closest('details.demo')
- if(!details)return
- details.open=true
- requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
-}
-window.addEventListener('hashchange',openDemo)
-all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
- if(location.hash===a.hash)openDemo()
-}))
-openDemo()
